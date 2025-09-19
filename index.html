@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dev Portfolio | Cool Web Apps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Developer Portfolio</h1>
+            <p class="subtitle">Showcasing two interactive web applications built with HTML, CSS, and JavaScript</p>
+        </header>
+        
+        <div class="apps-container">
+            <!-- Weather App -->
+            <div class="app-card">
+                <div class="app-header">
+                    <h2><i class="fas fa-cloud-sun"></i> Weather Dashboard</h2>
+                </div>
+                <div class="app-content">
+                    <div class="weather-input">
+                        <input type="text" id="city-input" placeholder="Enter city name">
+                        <button id="get-weather"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                    
+                    <div class="weather-display">
+                        <div class="weather-icon">
+                            <i class="fas fa-sun" id="weather-icon"></i>
+                        </div>
+                        <div class="temperature" id="temperature">24°C</div>
+                        <div class="weather-description" id="weather-description">Sunny</div>
+                        <div class="city-name" id="city-name">New York</div>
+                        
+                        <div class="weather-details">
+                            <div class="detail">
+                                <i class="fas fa-wind"></i>
+                                <div id="wind-speed">5 km/h</div>
+                                <div>Wind</div>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-tint"></i>
+                                <div id="humidity">65%</div>
+                                <div>Humidity</div>
+                            </div>
+                            <div class="detail">
+                                <i class="fas fa-compress-alt"></i>
+                                <div id="pressure">1014 hPa</div>
+                                <div>Pressure</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Drawing App -->
+            <div class="app-card">
+                <div class="app-header">
+                    <h2><i class="fas fa-paint-brush"></i> Pixel Playground</h2>
+                </div>
+                <div class="app-content">
+                    <div class="drawing-controls">
+                        <button class="control-btn active" id="draw-btn"><i class="fas fa-pen"></i> Draw</button>
+                        <button class="control-btn" id="erase-btn"><i class="fas fa-eraser"></i> Erase</button>
+                        <button class="control-btn" id="clear-btn"><i class="fas fa-trash"></i> Clear</button>
+                        
+                        <div class="color-picker">
+                            <div class="color-option active" style="background-color: #ffdd40;" data-color="#ffdd40"></div>
+                            <div class="color-option" style="background-color: #ff4d4d;" data-color="#ff4d4d"></div>
+                            <div class="color-option" style="background-color: #4dff4d;" data-color="#4dff4d"></div>
+                            <div class="color-option" style="background-color: #4d4dff;" data-color="#4d4dff"></div>
+                            <div class="color-option" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="size-control">
+                        <span>Size:</span>
+                        <input type="range" id="brush-size" min="1" max="50" value="5">
+                        <span id="size-value">5px</span>
+                    </div>
+                    
+                    <div class="canvas-container">
+                        <canvas id="drawing-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Created with ❤️ for my developer portfolio | HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        // Weather App functionality
+        const cityInput = document.getElementById('city-input');
+        const getWeatherBtn = document.getElementById('get-weather');
+        const temperature = document.getElementById('temperature');
+        const weatherDescription = document.getElementById('weather-description');
+        const cityName = document.getElementById('city-name');
+        const windSpeed = document.getElementById('wind-speed');
+        const humidity = document.getElementById('humidity');
+        const pressure = document.getElementById('pressure');
+        const weatherIcon = document.getElementById('weather-icon');
+        
+        // Mock weather data for demonstration
+        const weatherData = {
+            'new york': { temp: 24, description: 'Sunny', wind: 5, humidity: 65, pressure: 1014, icon: 'fa-sun' },
+            'london': { temp: 18, description: 'Cloudy', wind: 7, humidity: 82, pressure: 1008, icon: 'fa-cloud' },
+            'tokyo': { temp: 29, description: 'Partly Cloudy', wind: 3, humidity: 75, pressure: 1012, icon: 'fa-cloud-sun' },
+            'sydney': { temp: 22, description: 'Rainy', wind: 10, humidity: 90, pressure: 1005, icon: 'fa-cloud-rain' },
+            'paris': { temp: 20, description: 'Clear', wind: 4, humidity: 70, pressure: 1013, icon: 'fa-sun' }
+        };
+        
+        // Default city
+        let currentCity = 'new york';
+        
+        function updateWeather() {
+            const city = cityInput.value.toLowerCase() || currentCity;
+            
+            if (weatherData[city]) {
+                const data = weatherData[city];
+                temperature.textContent = `${data.temp}°C`;
+                weatherDescription.textContent = data.description;
+                cityName.textContent = city.charAt(0).toUpperCase() + city.slice(1);
+                windSpeed.textContent = `${data.wind} km/h`;
+                humidity.textContent = `${data.humidity}%`;
+                pressure.textContent = `${data.pressure} hPa`;
+                weatherIcon.className = `fas ${data.icon}`;
+                
+                // Change background based on weather
+                document.body.style.background = data.description === 'Sunny' 
+                    ? 'linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d)'
+                    : data.description === 'Rainy'
+                    ? 'linear-gradient(135deg, #0f2027, #203a43, #2c5364)'
+                    : 'linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d)';
+            } else {
+                alert('City not found in our data. Try: New York, London, Tokyo, Sydney, or Paris.');
+            }
+        }
+        
+        getWeatherBtn.addEventListener('click', updateWeather);
+        cityInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') updateWeather();
+        });
+        
+        // Initialize with default data
+        updateWeather();
+        
+        // Drawing App functionality
+        const canvas = document.getElementById('drawing-canvas');
+        const ctx = canvas.getContext('2d');
+        const drawBtn = document.getElementById('draw-btn');
+        const eraseBtn = document.getElementById('erase-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const brushSize = document.getElementById('brush-size');
+        const sizeValue = document.getElementById('size-value');
+        const colorOptions = document.querySelectorAll('.color-option');
+        
+        // Set canvas size
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            // Set initial background
+            ctx.fillStyle = '#1a1a2e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let currentColor = '#ffdd40';
+        let currentSize = 5;
+        let currentMode = 'draw';
+        
+        // Drawing functions
+        function startDrawing(e) {
+            isDrawing = true;
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+        
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.lineWidth = currentSize * 2;
+            ctx.lineCap = 'round';
+            
+            if (currentMode === 'draw') {
+                ctx.strokeStyle = currentColor;
+            } else { // erase mode
+                ctx.strokeStyle = '#1a1a2e';
+            }
+            
+            ctx.stroke();
+            
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+        
+        function stopDrawing() {
+            isDrawing = false;
+        }
+        
+        // Event listeners for drawing
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+        
+        // UI controls
+        drawBtn.addEventListener('click', () => {
+            currentMode = 'draw';
+            drawBtn.classList.add('active');
+            eraseBtn.classList.remove('active');
+        });
+        
+        eraseBtn.addEventListener('click', () => {
+            currentMode = 'erase';
+            eraseBtn.classList.add('active');
+            drawBtn.classList.remove('active');
+        });
+        
+        clearBtn.addEventListener('click', () => {
+            ctx.fillStyle = '#1a1a2e';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        });
+        
+        brushSize.addEventListener('input', () => {
+            currentSize = brushSize.value;
+            sizeValue.textContent = `${currentSize}px`;
+        });
+        
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                currentColor = option.dataset.color;
+                document.querySelector('.color-option.active').classList.remove('active');
+                option.classList.add('active');
+                
+                // Switch to draw mode when selecting a color
+                currentMode = 'draw';
+                drawBtn.classList.add('active');
+                eraseBtn.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
